@@ -181,6 +181,25 @@ export default function HomePage() {
                   <List className="h-4 w-4 mr-2" />
                   View Existing Webhooks
                 </Button>
+
+                {/* Divider */}
+                <div className="relative py-2">
+                  <div className="absolute inset-0 flex items-center">
+                    <div className="w-full border-t border-slate-200"></div>
+                  </div>
+                  <div className="relative flex justify-center">
+                    <span className="bg-white px-2 text-xs text-slate-500">OR</span>
+                  </div>
+                </div>
+
+                <Button
+                  variant="outline"
+                  className="w-full h-12 bg-gradient-to-r from-slate-900 to-slate-700 hover:bg-gradient-to-r hover:from-slate-800 hover:to-slate-600 border-slate-900 text-white hover:text-white text-sm transition-all"
+                  onClick={() => window.open('https://vercel.com/new/clone?repository-url=https://github.com/anktsrkr/webhook-inspector', '_blank')}
+                >
+                  <ExternalLink className="h-4 w-4 mr-2" />
+                  Deploy Your Own on Vercel
+                </Button>
               </div>
             </div>
           </div>
