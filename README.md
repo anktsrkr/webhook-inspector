@@ -1,30 +1,44 @@
 # Webhook Inspector
 
-A modern, open-source webhook inspection tool built with Next.js 16, Supabase, and TypeScript. Capture, inspect, and debug HTTP requests in real-time.
+[![Next.js](https://img.shields.io/badge/Next.js-16.0-black?style=flat&logo=next.js)](https://nextjs.org/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5.0-blue?style=flat&logo=typescript)](https://www.typescriptlang.org/)
+[![Supabase](https://img.shields.io/badge/Supabase-PostgreSQL-green?style=flat&logo=supabase)](https://supabase.com/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
-## Features
+A modern, open-source webhook inspection tool built with Next.js 16, Supabase, and TypeScript. Capture, inspect, and debug HTTP requests in real-time with a beautiful, responsive interface.
 
-- 🔗 Generate unique webhook URLs instantly
-- 📊 Capture all HTTP request details (headers, body, query params)
-- 🔄 Real-time request updates
-- 🎨 Modern, responsive UI with dark mode support
-- 🔍 Detailed request viewer with syntax highlighting
-- 💾 Persistent storage with Supabase
+## ✨ Features
 
-## Getting Started
+- 🔗 **Instant Webhook URLs** - Generate unique webhook endpoints in seconds
+- 📊 **Complete Request Capture** - Headers, body, query params, and metadata
+- 🔄 **Real-time Updates** - See incoming requests instantly with live updates
+- 🎨 **Modern UI** - Beautiful, responsive interface with dark mode support
+- 🔍 **Detailed Inspector** - Syntax highlighting and formatted JSON/XML viewing
+- 💾 **Persistent Storage** - All requests saved to Supabase PostgreSQL
+- 🚀 **Dual Deployment Modes** - Direct API or Edge Function routing
+- 🔁 **Webhook Forwarding** - Forward captured requests to other endpoints
+- 🛡️ **Type-Safe** - Built with TypeScript for reliability
 
-### Prerequisites
+## 🚀 Quick Start
+
+### Deploy to Vercel (Recommended)
+
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/anktsrkr/webhook-inspector)
+
+### Local Development
+
+#### Prerequisites
 
 - Node.js 18+ installed
 - A Supabase account and project ([Create one for free](https://supabase.com))
 
-### Installation
+#### Installation
 
-1. Clone or download this repository:
+1. Clone the repository:
 
 ```bash
-git clone <your-repo-url>
-cd webhooks
+git clone https://github.com/anktsrkr/webhook-inspector.git
+cd webhook-inspector
 ```
 
 2. Install dependencies:
@@ -41,72 +55,125 @@ npm run dev
 
 4. Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-### First-Time Setup
+#### First-Time Setup
 
-When you run the app for the first time, you'll be automatically redirected to a setup page where you can configure your Supabase credentials:
+On first run, you'll be redirected to a setup page to configure your Supabase credentials:
 
-- **Supabase Project URL**: Found in your Supabase project settings under API
-- **Supabase Anon Key**: Also found in your Supabase project settings under API
+- **Supabase Project URL**: Found in your Supabase project settings → API
+- **Supabase Anon Key**: Also in project settings → API
 
-After entering your credentials, the app will save them to `.env.local` and you'll be ready to start capturing webhooks!
+The app will save these to `.env.local` for local development.
 
-### Database Setup
+#### Database Setup
 
-Run the SQL schema in your Supabase project to create the necessary tables:
+Run the SQL schema in your Supabase SQL editor:
 
-```sql
--- See supabase_schema.sql for the complete schema
+1. Go to your Supabase project dashboard
+2. Navigate to the SQL Editor
+3. Copy and paste the contents of [`supabase_schema.sql`](./supabase_schema.sql)
+4. Execute the query
+
+## 📖 Usage
+
+1. **Generate a Webhook URL** - Click "Generate New URL" to create a unique endpoint
+2. **Send Requests** - Use the generated URL in your webhooks, APIs, or testing tools
+3. **View in Real-time** - Watch requests appear instantly in the dashboard
+4. **Inspect Details** - Click any request to view headers, body, and metadata
+5. **Forward Requests** (Optional) - Configure forwarding to relay webhooks to other endpoints
+
+## 🏗️ Deployment Modes
+
+Webhook Inspector supports two deployment architectures:
+
+### 1. Direct API Mode (Default)
+Requests go directly to Next.js API routes:
+```
+Webhook → /api/webhooks/[id] → Supabase
 ```
 
-## Usage
+### 2. Edge Function Mode
+Requests route through Supabase Edge Functions:
+```
+Webhook → Supabase Edge Function → Supabase Database
+```
 
-1. Click "Generate New URL" to create a unique webhook endpoint
-2. Send HTTP requests to your generated URL
-3. View all captured requests in real-time
-4. Click on any request to see detailed information
+**Edge Function Benefits:**
+- Lower latency for geographically distributed webhooks
+- Independent scaling from your Next.js app
+- Can handle requests even if your app is down
 
-## Tech Stack
+To enable Edge Function mode, deploy the function using the setup wizard in the app.
 
-- **Framework**: Next.js 16 (App Router)
-- **Database**: Supabase (PostgreSQL)
-- **Styling**: Tailwind CSS + Shadcn UI
-- **State Management**: Zustand
-- **Language**: TypeScript
+## 🛠️ Tech Stack
 
-## Deploying to Vercel
+- **Framework**: [Next.js 16](https://nextjs.org/) (App Router)
+- **Database**: [Supabase](https://supabase.com/) (PostgreSQL)
+- **Styling**: [Tailwind CSS 4](https://tailwindcss.com/) + [Shadcn UI](https://ui.shadcn.com/)
+- **State Management**: [Zustand](https://zustand-demo.pmnd.rs/)
+- **Animations**: [Framer Motion](https://www.framer.com/motion/)
+- **Language**: [TypeScript](https://www.typescriptlang.org/)
+
+## 🚢 Deploying to Vercel
 
 ### Quick Deploy
 
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/yourusername/webhook-inspector)
+Use the button above or manually:
 
-### Manual Deployment
+1. Push your code to GitHub
+2. Import in Vercel: [vercel.com/new](https://vercel.com/new)
+3. Add environment variables:
+   - `NEXT_PUBLIC_SUPABASE_URL`
+   - `NEXT_PUBLIC_SUPABASE_ANON_KEY`
+4. Deploy!
 
-1. Push your code to a Git repository (GitHub, GitLab, or Bitbucket)
+### Post-Deployment
 
-2. Import your repository in Vercel:
-   - Go to [vercel.com/new](https://vercel.com/new)
-   - Select your repository
-   - Click "Import"
+1. Run the SQL schema from `supabase_schema.sql` in your Supabase SQL editor
+2. Visit your deployed app to complete the setup wizard
+3. (Optional) Deploy Edge Functions for enhanced routing
 
-3. Configure Environment Variables:
-   - In the deployment settings, add the following environment variables:
-     - `NEXT_PUBLIC_SUPABASE_URL` - Your Supabase project URL
-     - `NEXT_PUBLIC_SUPABASE_ANON_KEY` - Your Supabase anon key
-   - Get these values from your Supabase project settings (API section)
+## 📁 Project Structure
 
-4. Deploy:
-   - Click "Deploy"
-   - Wait for the build to complete
+```
+webhook-inspector/
+├── src/
+│   ├── app/              # Next.js app router pages
+│   │   ├── api/          # API routes for webhook capture
+│   │   ├── setup/        # Setup wizard and deployment
+│   │   └── page.tsx      # Main dashboard
+│   ├── components/       # React components
+│   │   └── ui/           # Shadcn UI components
+│   ├── lib/              # Utilities and helpers
+│   │   └── supabase/     # Supabase client & management
+│   └── types/            # TypeScript type definitions
+├── supabase_schema.sql   # Database schema
+└── package.json
+```
 
-5. Database Setup:
-   - Run the SQL schema from `supabase_schema.sql` in your Supabase SQL editor
+## 🤝 Contributing
 
-**Note**: The setup page will automatically detect when running on Vercel and show instructions instead of the configuration form, since Vercel uses a read-only filesystem.
+Contributions are welcome! Here's how you can help:
 
-## License
+1. Fork the repository
+2. Create a feature branch (`git checkout -b feature/amazing-feature`)
+3. Commit your changes (`git commit -m 'Add amazing feature'`)
+4. Push to the branch (`git push origin feature/amazing-feature`)
+5. Open a Pull Request
 
-MIT
+## 📝 License
 
-## Contributing
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
 
-Contributions are welcome! Please feel free to submit a Pull Request.
+## 🙏 Acknowledgments
+
+- Built with [Next.js](https://nextjs.org/)
+- Database powered by [Supabase](https://supabase.com/)
+- UI components from [Shadcn UI](https://ui.shadcn.com/)
+
+## 📧 Support
+
+If you have any questions or run into issues, please [open an issue](https://github.com/anktsrkr/webhook-inspector/issues) on GitHub.
+
+---
+
+Made with ❤️ by [Ankit Sarkar](https://github.com/anktsrkr)
