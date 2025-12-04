@@ -1,0 +1,102 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+:root {
+  --radius: 0.75rem;
+
+  /* Light Theme - Clean & Solid */
+  --background: 245 20% 98%;
+  --foreground: 260 20% 15%;
+
+  --card: 0 0% 100%;
+  --card-foreground: 260 20% 15%;
+
+  --popover: 0 0% 100%;
+  --popover-foreground: 260 20% 15%;
+
+  --primary: 265 85% 55%;
+  --primary-foreground: 0 0% 100%;
+
+  --secondary: 260 15% 94%;
+  --secondary-foreground: 265 85% 55%;
+
+  --muted: 260 15% 95%;
+  --muted-foreground: 260 10% 50%;
+
+  --accent: 265 85% 96%;
+  --accent-foreground: 265 85% 55%;
+
+  --destructive: 0 85% 60%;
+  --destructive-foreground: 0 0% 98%;
+
+  --border: 260 15% 88%;
+  --input: 260 15% 88%;
+  --ring: 265 85% 55%;
+
+  /* Chart Colors */
+  --chart-1: 265 85% 55%;
+  --chart-2: 290 80% 55%;
+  --chart-3: 320 75% 55%;
+  --chart-4: 240 70% 60%;
+  --chart-5: 200 80% 50%;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+    transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-muted-foreground/20 rounded-full hover:bg-muted-foreground/40 transition-colors;
+  }
+}
